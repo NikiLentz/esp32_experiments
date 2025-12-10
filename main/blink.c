@@ -1,22 +1,26 @@
 #include "display/lv_display.h"
+#include "driver/gpio.h"
 #include "driver/i2c_master.h"
+#include "esp_attr.h"
 #include "esp_lcd_panel_io.h"
 #include "esp_lcd_panel_ops.h"
 #include "esp_lcd_panel_ssd1306.h"
 #include "esp_lcd_panel_vendor.h"
+#include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/projdefs.h"
 #include "freertos/task.h"
+#include "hal/gpio_types.h"
 #include "lvgl.h"
 #include "misc/lv_area.h"
 #include "misc/lv_types.h"
+#include "widgets/label/lv_label.h"
 #include <stddef.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <sys/lock.h>
 #include <sys/param.h>
 #include <unistd.h>
-#include "esp_timer.h"
-#include "widgets/label/lv_label.h"
 
 #define LED_GPIO 2
 #define I2C_MASTER_SCL_IO 21
@@ -27,28 +31,33 @@
 
 #define H_RES 128
 #define V_RES 64
-#define EXAMPLE_LVGL_TICK_PERIOD_MS    5
-#define EXAMPLE_LVGL_TASK_STACK_SIZE   (4 * 1024)
-#define EXAMPLE_LVGL_TASK_PRIORITY     2
-#define EXAMPLE_LVGL_PALETTE_SIZE      8
+#define EXAMPLE_LVGL_TICK_PERIOD_MS 5
+#define EXAMPLE_LVGL_TASK_STACK_SIZE (4 * 1024)
+#define EXAMPLE_LVGL_TASK_PRIORITY 2
+#define EXAMPLE_LVGL_PALETTE_SIZE 8
 #define EXAMPLE_LVGL_TASK_MAX_DELAY_MS 500
 #define EXAMPLE_LVGL_TASK_MIN_DELAY_MS 1000 / CONFIG_FREERTOS_HZ
+
+#define BUTTON_GPIO 32
 
 // To use LV_COLOR_FORMAT_I1, we need an extra buffer to hold the converted data
 static uint8_t oled_buffer[H_RES * V_RES / 8];
 // LVGL library is not thread-safe, this example will call LVGL APIs from
 // different tasks, so use a mutex to protect it
 static _lock_t lvgl_api_lock;
+static volatile bool button_pressed = false;
 
-void example_lvgl_demo_ui(lv_display_t *disp)
-{
-    lv_obj_t *scr = lv_display_get_screen_active(disp);
-    lv_obj_t *label = lv_label_create(scr);
-    lv_label_set_long_mode(label, LV_LABEL_LONG_SCROLL_CIRCULAR); /* Circular scroll */
-    lv_label_set_text(label, "Hello Espressif, Hello LVGL.");
-    /* Size of the screen (if you use rotation 90 or 270, please use lv_display_get_vertical_resolution) */
-    lv_obj_set_width(label, lv_display_get_horizontal_resolution(disp));
-    lv_obj_align(label, LV_ALIGN_TOP_MID, 0, 0);
+static void IRAM_ATTR button_isr_handler(void *arg) { button_pressed = true; }
+void example_lvgl_demo_ui(lv_display_t *disp) {
+  lv_obj_t *scr = lv_display_get_screen_active(disp);
+  lv_obj_t *label = lv_label_create(scr);
+  lv_label_set_long_mode(label,
+                         LV_LABEL_LONG_SCROLL_CIRCULAR); /* Circular scroll */
+  lv_label_set_text(label, "Hello Espressif, Hello LVGL.");
+  /* Size of the screen (if you use rotation 90 or 270, please use
+   * lv_display_get_vertical_resolution) */
+  lv_obj_set_width(label, lv_display_get_horizontal_resolution(disp));
+  lv_obj_align(label, LV_ALIGN_TOP_MID, 0, 0);
 }
 
 static bool
@@ -101,27 +110,39 @@ static void example_lvgl_flush_cb(lv_display_t *disp, const lv_area_t *area,
   esp_lcd_panel_draw_bitmap(panel_handle, x1, y1, x2 + 1, y2 + 1, oled_buffer);
 }
 
-static void example_increase_lvgl_tick(void *arg)
-{
-    /* Tell LVGL how many milliseconds has elapsed */
-    lv_tick_inc(EXAMPLE_LVGL_TICK_PERIOD_MS);
+static void example_increase_lvgl_tick(void *arg) {
+  /* Tell LVGL how many milliseconds has elapsed */
+  lv_tick_inc(EXAMPLE_LVGL_TICK_PERIOD_MS);
 }
 
-static void example_lvgl_port_task(void *arg)
-{
-    uint32_t time_till_next_ms = 0;
-    while (1) {
-        _lock_acquire(&lvgl_api_lock);
-        time_till_next_ms = lv_timer_handler();
-        _lock_release(&lvgl_api_lock);
-        // in case of triggering a task watch dog time out
-        time_till_next_ms = MAX(time_till_next_ms, EXAMPLE_LVGL_TASK_MIN_DELAY_MS);
-        // in case of lvgl display not ready yet
-        time_till_next_ms = MIN(time_till_next_ms, EXAMPLE_LVGL_TASK_MAX_DELAY_MS);
-        usleep(1000 * time_till_next_ms);
-    }
+static void example_lvgl_port_task(void *arg) {
+  uint32_t time_till_next_ms = 0;
+  while (1) {
+    _lock_acquire(&lvgl_api_lock);
+    time_till_next_ms = lv_timer_handler();
+    _lock_release(&lvgl_api_lock);
+    // in case of triggering a task watch dog time out
+    time_till_next_ms = MAX(time_till_next_ms, EXAMPLE_LVGL_TASK_MIN_DELAY_MS);
+    // in case of lvgl display not ready yet
+    time_till_next_ms = MIN(time_till_next_ms, EXAMPLE_LVGL_TASK_MAX_DELAY_MS);
+    usleep(1000 * time_till_next_ms);
+  }
 }
 void app_main(void) {
+
+  gpio_config_t btn_config = {
+
+      .pin_bit_mask = (1ULL << BUTTON_GPIO),
+      .mode = GPIO_MODE_INPUT,
+      .pull_up_en = GPIO_PULLUP_ENABLE,
+      .pull_down_en = GPIO_PULLDOWN_DISABLE,
+      .intr_type = GPIO_INTR_NEGEDGE,
+  };
+
+  gpio_config(&btn_config);
+  gpio_install_isr_service(0);
+
+  gpio_isr_handler_add(BUTTON_GPIO, button_isr_handler, NULL);
 
   i2c_master_bus_handle_t i2c_bus = NULL;
   i2c_master_bus_config_t bus_config = {
@@ -192,22 +213,31 @@ void app_main(void) {
   ESP_ERROR_CHECK(esp_timer_start_periodic(lvgl_tick_timer,
                                            EXAMPLE_LVGL_TICK_PERIOD_MS * 1000));
 
-   xTaskCreate(example_lvgl_port_task, "LVGL", EXAMPLE_LVGL_TASK_STACK_SIZE,
+  xTaskCreate(example_lvgl_port_task, "LVGL", EXAMPLE_LVGL_TASK_STACK_SIZE,
               NULL, EXAMPLE_LVGL_TASK_PRIORITY, NULL);
 
-    // Lock the mutex due to the LVGL APIs are not thread-safe
+  // Lock the mutex due to the LVGL APIs are not thread-safe
 
-    _lock_acquire(&lvgl_api_lock); 
+  _lock_acquire(&lvgl_api_lock);
 
-  lv_obj_t *label =  lv_label_create(lv_display_get_screen_active(display));
+  lv_obj_t *label = lv_label_create(lv_display_get_screen_active(display));
   _lock_release(&lvgl_api_lock);
   int count = 0;
-  while(1){
+  uint32_t last_press = 0;
+  while (1) {
+    if (button_pressed) {
+      button_pressed = false;
+      uint32_t now = xTaskGetTickCount() * portTICK_PERIOD_MS;
+      if (now - last_press > 200) {
+        last_press = now;
+        count++;
 
-    vTaskDelay(1000 / portTICK_PERIOD_MS);
-    _lock_acquire(&lvgl_api_lock); 
-    lv_label_set_text_fmt(label, "Count: %d", count++);
-  lv_obj_align(label, LV_ALIGN_CENTER,0,0);
-  _lock_release(&lvgl_api_lock);
+        _lock_acquire(&lvgl_api_lock);
+        lv_label_set_text_fmt(label, "Count: %d", count);
+        lv_obj_align(label, LV_ALIGN_CENTER, 0, 0);
+        _lock_release(&lvgl_api_lock);
+      }
+    }
+    vTaskDelay(10 / portTICK_PERIOD_MS);
   }
 }
