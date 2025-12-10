@@ -1,0 +1,49 @@
+-- IDF_TARGET is not set, guessed 'esp32' from sdkconfig '/Users/niki/Developer/esp32/blink/sdkconfig'
+-- Found Git: /usr/bin/git (found version "2.50.1 (Apple Git-155)")
+-- The C compiler identification is GNU 12.2.0
+-- The CXX compiler identification is GNU 12.2.0
+-- The ASM compiler identification is GNU
+-- Found assembler: /Users/niki/.espressif/tools/xtensa-esp32-elf/esp-12.2.0_20230208/xtensa-esp32-elf/bin/xtensa-esp32-elf-gcc
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /Users/niki/.espressif/tools/xtensa-esp32-elf/esp-12.2.0_20230208/xtensa-esp32-elf/bin/xtensa-esp32-elf-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /Users/niki/.espressif/tools/xtensa-esp32-elf/esp-12.2.0_20230208/xtensa-esp32-elf/bin/xtensa-esp32-elf-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- git rev-parse returned 'fatal: not a git repository (or any of the parent directories): .git'
+-- Could not use 'git describe' to determine PROJECT_VER.
+-- Building ESP-IDF components for target esp32
+NOTICE: Processing 2 dependencies:
+NOTICE: [1/2] espressif/ssd1306 (1.0.5~1)
+NOTICE: [2/2] idf (5.1.2)
+-- Project sdkconfig file /Users/niki/Developer/esp32/blink/sdkconfig
+-- Looking for sys/types.h
+-- Looking for sys/types.h - found
+-- Looking for stdint.h
+-- Looking for stdint.h - found
+-- Looking for stddef.h
+-- Looking for stddef.h - found
+-- Check size of time_t
+-- Check size of time_t - done
+-- Found Python3: /Users/niki/.espressif/python_env/idf5.1_py3.12_env/bin/python (found version "3.12.8") found components: Interpreter
+-- Performing Test C_COMPILER_SUPPORTS_WFORMAT_SIGNEDNESS
+-- Performing Test C_COMPILER_SUPPORTS_WFORMAT_SIGNEDNESS - Success
+-- App "blink" version: 1
+-- Adding linker script /Users/niki/Developer/esp32/blink/build/esp-idf/esp_system/ld/memory.ld
+-- Adding linker script /Users/niki/Developer/esp32/esp-idf/components/esp_system/ld/esp32/sections.ld.in
+-- Adding linker script /Users/niki/Developer/esp32/esp-idf/components/esp_rom/esp32/ld/esp32.rom.ld
+-- Adding linker script /Users/niki/Developer/esp32/esp-idf/components/esp_rom/esp32/ld/esp32.rom.api.ld
+-- Adding linker script /Users/niki/Developer/esp32/esp-idf/components/esp_rom/esp32/ld/esp32.rom.libgcc.ld
+-- Adding linker script /Users/niki/Developer/esp32/esp-idf/components/esp_rom/esp32/ld/esp32.rom.newlib-data.ld
+-- Adding linker script /Users/niki/Developer/esp32/esp-idf/components/esp_rom/esp32/ld/esp32.rom.syscalls.ld
+-- Adding linker script /Users/niki/Developer/esp32/esp-idf/components/esp_rom/esp32/ld/esp32.rom.newlib-funcs.ld
+-- Adding linker script /Users/niki/Developer/esp32/esp-idf/components/soc/esp32/ld/esp32.peripherals.ld
+-- Components: app_trace app_update bootloader bootloader_support bt cmock console cxx driver efuse esp-tls esp_adc esp_app_format esp_coex esp_common esp_eth esp_event esp_gdbstub esp_hid esp_http_client esp_http_server esp_https_ota esp_https_server esp_hw_support esp_lcd esp_local_ctrl esp_mm esp_netif esp_netif_stack esp_partition esp_phy esp_pm esp_psram esp_ringbuf esp_rom esp_system esp_timer esp_wifi espcoredump espressif__ssd1306 esptool_py fatfs freertos hal heap http_parser idf_test ieee802154 json log lwip main mbedtls mqtt newlib nvs_flash openthread partition_table perfmon protobuf-c protocomm pthread sdmmc soc spi_flash spiffs tcp_transport ulp unity usb vfs wear_levelling wifi_provisioning wpa_supplicant xtensa
+-- Component paths: /Users/niki/Developer/esp32/esp-idf/components/app_trace /Users/niki/Developer/esp32/esp-idf/components/app_update /Users/niki/Developer/esp32/esp-idf/components/bootloader /Users/niki/Developer/esp32/esp-idf/components/bootloader_support /Users/niki/Developer/esp32/esp-idf/components/bt /Users/niki/Developer/esp32/esp-idf/components/cmock /Users/niki/Developer/esp32/esp-idf/components/console /Users/niki/Developer/esp32/esp-idf/components/cxx /Users/niki/Developer/esp32/esp-idf/components/driver /Users/niki/Developer/esp32/esp-idf/components/efuse /Users/niki/Developer/esp32/esp-idf/components/esp-tls /Users/niki/Developer/esp32/esp-idf/components/esp_adc /Users/niki/Developer/esp32/esp-idf/components/esp_app_format /Users/niki/Developer/esp32/esp-idf/components/esp_coex /Users/niki/Developer/esp32/esp-idf/components/esp_common /Users/niki/Developer/esp32/esp-idf/components/esp_eth /Users/niki/Developer/esp32/esp-idf/components/esp_event /Users/niki/Developer/esp32/esp-idf/components/esp_gdbstub /Users/niki/Developer/esp32/esp-idf/components/esp_hid /Users/niki/Developer/esp32/esp-idf/components/esp_http_client /Users/niki/Developer/esp32/esp-idf/components/esp_http_server /Users/niki/Developer/esp32/esp-idf/components/esp_https_ota /Users/niki/Developer/esp32/esp-idf/components/esp_https_server /Users/niki/Developer/esp32/esp-idf/components/esp_hw_support /Users/niki/Developer/esp32/esp-idf/components/esp_lcd /Users/niki/Developer/esp32/esp-idf/components/esp_local_ctrl /Users/niki/Developer/esp32/esp-idf/components/esp_mm /Users/niki/Developer/esp32/esp-idf/components/esp_netif /Users/niki/Developer/esp32/esp-idf/components/esp_netif_stack /Users/niki/Developer/esp32/esp-idf/components/esp_partition /Users/niki/Developer/esp32/esp-idf/components/esp_phy /Users/niki/Developer/esp32/esp-idf/components/esp_pm /Users/niki/Developer/esp32/esp-idf/components/esp_psram /Users/niki/Developer/esp32/esp-idf/components/esp_ringbuf /Users/niki/Developer/esp32/esp-idf/components/esp_rom /Users/niki/Developer/esp32/esp-idf/components/esp_system /Users/niki/Developer/esp32/esp-idf/components/esp_timer /Users/niki/Developer/esp32/esp-idf/components/esp_wifi /Users/niki/Developer/esp32/esp-idf/components/espcoredump /Users/niki/Developer/esp32/blink/managed_components/espressif__ssd1306 /Users/niki/Developer/esp32/esp-idf/components/esptool_py /Users/niki/Developer/esp32/esp-idf/components/fatfs /Users/niki/Developer/esp32/esp-idf/components/freertos /Users/niki/Developer/esp32/esp-idf/components/hal /Users/niki/Developer/esp32/esp-idf/components/heap /Users/niki/Developer/esp32/esp-idf/components/http_parser /Users/niki/Developer/esp32/esp-idf/components/idf_test /Users/niki/Developer/esp32/esp-idf/components/ieee802154 /Users/niki/Developer/esp32/esp-idf/components/json /Users/niki/Developer/esp32/esp-idf/components/log /Users/niki/Developer/esp32/esp-idf/components/lwip /Users/niki/Developer/esp32/blink/main /Users/niki/Developer/esp32/esp-idf/components/mbedtls /Users/niki/Developer/esp32/esp-idf/components/mqtt /Users/niki/Developer/esp32/esp-idf/components/newlib /Users/niki/Developer/esp32/esp-idf/components/nvs_flash /Users/niki/Developer/esp32/esp-idf/components/openthread /Users/niki/Developer/esp32/esp-idf/components/partition_table /Users/niki/Developer/esp32/esp-idf/components/perfmon /Users/niki/Developer/esp32/esp-idf/components/protobuf-c /Users/niki/Developer/esp32/esp-idf/components/protocomm /Users/niki/Developer/esp32/esp-idf/components/pthread /Users/niki/Developer/esp32/esp-idf/components/sdmmc /Users/niki/Developer/esp32/esp-idf/components/soc /Users/niki/Developer/esp32/esp-idf/components/spi_flash /Users/niki/Developer/esp32/esp-idf/components/spiffs /Users/niki/Developer/esp32/esp-idf/components/tcp_transport /Users/niki/Developer/esp32/esp-idf/components/ulp /Users/niki/Developer/esp32/esp-idf/components/unity /Users/niki/Developer/esp32/esp-idf/components/usb /Users/niki/Developer/esp32/esp-idf/components/vfs /Users/niki/Developer/esp32/esp-idf/components/wear_levelling /Users/niki/Developer/esp32/esp-idf/components/wifi_provisioning /Users/niki/Developer/esp32/esp-idf/components/wpa_supplicant /Users/niki/Developer/esp32/esp-idf/components/xtensa
+-- Configuring done (4.2s)
+-- Generating done (0.3s)
+-- Build files have been written to: /Users/niki/Developer/esp32/blink/build

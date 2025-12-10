@@ -1,0 +1,27 @@
+CompileFlags:
+  CompilationDatabase: .
+  Add:
+    - "-I/Users/niki/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/lib/gcc/xtensa-esp-elf/14.2.0/include"
+    - "-I/Users/niki/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/lib/gcc/xtensa-esp-elf/14.2.0/include-fixed"
+    - "-I/Users/niki/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/xtensa-esp-elf/include"
+    - "-D__XTENSA__=1"
+  Remove:
+    - "-mlongcalls"
+    - "-fno-builtin-*"
+    - "-fmacro-prefix-map=*"
+    - "-fstrict-volatile-bitfields"
+    - "-fno-jump-tables"
+    - "-fno-tree-switch-conversion"
+    - "-fno-shrink-wrap"
+    - "-Wno-frame-address"
+    - "-fdiagnostics-color=*"
+
+Diagnostics:
+  UnusedIncludes: None
+  MissingIncludes: None
+  Suppress:
+    - unknown-warning-option
+    - unknown-argument
+
+Index:
+  Background: Build

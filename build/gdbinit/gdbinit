@@ -1,0 +1,2 @@
+source /Users/niki/Developer/esp32/blink/build/gdbinit/symbols
+source /Users/niki/Developer/esp32/blink/build/gdbinit/connect

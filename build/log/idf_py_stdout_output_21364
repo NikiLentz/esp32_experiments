@@ -1,0 +1,59 @@
+Command: ninja flash
+[1/5] cd /Users/niki/Developer/esp32/blink/build/esp-idf/esptool_py && /Users/niki/.espressif/python_env/idf5.5_py3.12_env/bin/python /Users/niki/Developer/esp32/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /Users/niki/Developer/esp32/blink/build/partition_table/partition-table.bin /Users/niki/Developer/esp32/blink/build/blink.bin
+blink.bin binary size 0x70ef0 bytes. Smallest app partition is 0x100000 bytes. 0x8f110 bytes (56%) free.
+[2/5] Performing build step for 'bootloader'
+[1/1] cd /Users/niki/Developer/esp32/blink/build/bootloader/esp-idf/esptool_py && /Users/niki/.espressif/python_env/idf5.5_py3.12_env/bin/python /Users/niki/Developer/esp32/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x1000 /Users/niki/Developer/esp32/blink/build/bootloader/bootloader.bin
+Bootloader binary size 0x6820 bytes. 0x7e0 bytes (7%) free.
+[3/5] No install step for 'bootloader'
+[4/5] Completed 'bootloader'
+[4/5] cd /Users/niki/Developer/esp32/esp-idf/components/esptool_py && /opt/homebrew/bin/cmake -D IDF_PATH=/Users/niki/Developer/esp32/esp-idf -D "SERIAL_TOOL=/Users/niki/.espressif/python_env/idf5.5_py3.12_env/bin/python;;/Users/niki/Developer/esp32/esp-idf/components/esptool_py/esptool/esptool.py;--chip;esp32" -D "SERIAL_TOOL_ARGS=--before=default_reset;--after=hard_reset;write_flash;@flash_args" -D WORKING_DIRECTORY=/Users/niki/Developer/esp32/blink/build -P /Users/niki/Developer/esp32/esp-idf/components/esptool_py/run_serial_tool.cmake
+esptool.py --chip esp32 -p /dev/cu.usbserial-2140 -b 460800 --before=default_reset --after=hard_reset write_flash --flash_mode dio --flash_freq 40m --flash_size 2MB 0x1000 bootloader/bootloader.bin 0x10000 blink.bin 0x8000 partition_table/partition-table.bin
+esptool.py v4.11.dev1
+Serial port /dev/cu.usbserial-2140
+Connecting......
+Chip is ESP32-D0WD-V3 (revision v3.1)
+Features: WiFi, BT, Dual Core, 240MHz, VRef calibration in efuse, Coding Scheme None
+Crystal is 40MHz
+MAC: 20:e7:c8:9e:b7:04
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00001000 to 0x00007fff...
+Flash will be erased from 0x00010000 to 0x00080fff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+SHA digest in image updated
+Compressed 26656 bytes to 17195...
+Writing at 0x00001000... (50 %)
+Writing at 0x00007400... (100 %)
+Wrote 26656 bytes (17195 compressed) at 0x00001000 in 0.7 seconds (effective 290.5 kbit/s)...
+Hash of data verified.
+Compressed 462576 bytes to 271175...
+Writing at 0x00010000... (5 %)
+Writing at 0x0001bdbf... (11 %)
+Writing at 0x00024f07... (17 %)
+Writing at 0x0002a9ba... (23 %)
+Writing at 0x00030cab... (29 %)
+Writing at 0x00036931... (35 %)
+Writing at 0x0003c6a6... (41 %)
+Writing at 0x000421ad... (47 %)
+Writing at 0x00048c28... (52 %)
+Writing at 0x0004e333... (58 %)
+Writing at 0x00053e86... (64 %)
+Writing at 0x00059f68... (70 %)
+Writing at 0x0005ff06... (76 %)
+Writing at 0x0006806a... (82 %)
+Writing at 0x0006e875... (88 %)
+Writing at 0x00075e0c... (94 %)
+Writing at 0x0007d600... (100 %)
+Wrote 462576 bytes (271175 compressed) at 0x00010000 in 6.9 seconds (effective 532.8 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 103...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (103 compressed) at 0x00008000 in 0.1 seconds (effective 442.4 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
