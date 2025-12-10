@@ -1,0 +1,29 @@
+# ESP-IDF build output
+build/
+
+# ESP-IDF sdkconfig files
+sdkconfig.old
+
+# Dependencies and managed components
+dependencies/
+managed_components/
+
+# Python bytecode
+*.pyc
+__pycache__/
+
+# Editor and IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Debug files
+*.dSYM/
+*.su
+*.log
+
+# Flash download tool
+flash_project_args.json
